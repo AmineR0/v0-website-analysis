@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { minimumNational } from "@/lib/minimum-national"
 import { Target, CheckCircle2, AlertCircle } from "lucide-react"
 import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -33,20 +34,12 @@ export default function MinNationalCalculator() {
       return
     }
 
-    const cont = (c1 + c2) / 2
-    const minNat = (10 - 0.25 * reg - 0.25 * cont) / 0.5
-
-    if (minNat > 20) {
-      setMinNationalResult("حتى مع أعلى نقطة في الوطني لن تصل إلى معدل 10/20.")
-    } else if (minNat < 0) {
-      setMinNationalResult("لقد ضمنت النجاح بالفعل!")
-    } else {
-      setMinNationalResult(`أقل نقطة تحتاجها في الوطني للنجاح: ${minNat.toFixed(2)}`)
-    }
+    const minNat = minimumNational(reg, c1, c2)
+    setMinNationalResult(`أقل نقطة في الوطني لبلوغ معدل 10/20: ${minNat.toFixed(2)}`)
   }
 
   return (
-    <section aria-labelledby="min-national">
+    <section aria-labelledby="min-national" onChange={() => setMinNationalResult("")}>
       <Card className="border-2 hover:border-primary/50 transition-all duration-300 shadow-lg hover:shadow-xl">
         <CardHeader className="space-y-4 pb-6">
           <div className="flex items-start gap-4">

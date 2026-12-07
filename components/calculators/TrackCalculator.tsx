@@ -79,7 +79,7 @@ export default function TrackCalculator() {
   }
 
   return (
-    <section aria-labelledby="by-track">
+    <section aria-labelledby="by-track" onChange={() => setTrackResult("")}>
       <Card className="border-2 hover:border-secondary transition-all duration-300 shadow-lg hover:shadow-xl">
         <CardHeader className="space-y-4 pb-6">
           <div className="flex items-start gap-4">
@@ -112,6 +112,7 @@ export default function TrackCalculator() {
               value={track}
               onValueChange={(value) => {
                 setTrack(value)
+                setTrackResult("")
                 setSubjects({})
                 setTrackError("")
               }}

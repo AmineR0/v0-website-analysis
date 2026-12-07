@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react"
 import { Target, Calculator, GraduationCap } from "lucide-react"
 import { tracks } from "@/lib/tracks"
+import { minimumNational } from "@/lib/minimum-national"
 import { Card, CardHeader, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
@@ -32,7 +33,7 @@ function Panel({ mode }: { mode: Mode }) {
     }
     const base = grade("regional") / 4 + (grade("s1") + grade("s2")) / 8
     if (mode === "minimum") {
-      setResult("National requis pour 10/20 : " + format(Math.ceil((10-base)*200 - 1e-9)/100) + " / 20")
+      setResult("National requis pour 10/20 : " + format(minimumNational(grade("regional"), grade("s1"), grade("s2"))) + " / 20")
       return
     }
     const national = mode === "general" ? grade("national") :

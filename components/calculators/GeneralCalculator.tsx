@@ -49,7 +49,7 @@ export default function GeneralCalculator() {
   }
 
   return (
-    <section aria-labelledby="general-avg">
+    <section aria-labelledby="general-avg" onChange={() => setGeneralResult("")}>
       <Card className="border-2 hover:border-accent/50 transition-all duration-300 shadow-lg hover:shadow-xl">
         <CardHeader className="space-y-4 pb-6">
           <div className="flex items-start gap-4">
