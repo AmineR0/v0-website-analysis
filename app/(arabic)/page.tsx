@@ -1,4 +1,6 @@
 import Link from "next/link"
+import { CalculatorLinks } from "@/components/calculator-links"
+import { ArticleAd } from "@/components/article-ad"
 import type { Metadata } from "next"
 import { Card, CardContent } from "@/components/ui/card"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
@@ -61,7 +63,8 @@ export default function BacResultatPage() {
 
         {/* Main Content */}
         <main className="container mx-auto px-4 py-12 md:py-16">
-          <div className="max-w-5xl mx-auto space-y-8">
+          <div id="calculator-tools" className="max-w-5xl mx-auto space-y-8">
+            <CalculatorLinks language="ar" />
             <MinNationalCalculator />
             <GeneralCalculator />
             <TrackCalculator />
@@ -245,6 +248,7 @@ export default function BacResultatPage() {
             </div>
           </section>
 
+          <ArticleAd language="ar" />
         </main>
 
         <footer className="bg-card border-t border-border mt-24 py-12">
