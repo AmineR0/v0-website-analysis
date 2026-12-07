@@ -4,6 +4,13 @@ import { notFound } from "next/navigation"
 import { BookOpen } from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
 import { guides } from "@/lib/guides"
+import { tracks } from "@/lib/tracks"
+import { coefficientPages } from "@/lib/coefficient-pages"
+
+const trackNames = {
+  literature: "الآداب", modern: "العلوم الإنسانية", life: "علوم الحياة والأرض",
+  physics: "العلوم الفيزيائية", economics: "العلوم الاقتصادية", accounting: "علوم التدبير المحاسباتي",
+} satisfies Record<keyof typeof tracks, string>
 
 type GuidePageProps = {
   params: Promise<{
@@ -33,6 +40,7 @@ export async function generateMetadata({ params }: GuidePageProps): Promise<Meta
     keywords: guide.keywords,
     alternates: {
       canonical: `/guides/${guide.slug}`,
+      languages: slug === "national-exam-coefficients" ? coefficientPages : undefined,
     },
     openGraph: {
       title: guide.title,
@@ -81,6 +89,18 @@ export default async function GuidePage({ params }: GuidePageProps) {
               </div>
 
               <div className="space-y-8 text-right">
+                {slug === "national-exam-coefficients" && <section className="space-y-4">
+                  <Link href={coefficientPages["fr-MA"]} hrefLang="fr" lang="fr" className="text-primary underline">Lire en français</Link>
+                  <h2 className="text-2xl font-bold">جدول معاملات الوطني حسب المسلك</h2>
+                  <p>اختر مسلكك للاطلاع على معاملات المواد المستعملة في الحاسبة. تأكد من المعاملات المعتمدة لدورتك لدى مؤسستك التعليمية.</p>
+                  {(Object.keys(tracks) as (keyof typeof tracks)[]).map(key => <details key={key} className="border-b pb-3">
+                    <summary className="cursor-pointer font-semibold">{trackNames[key]}</summary>
+                    <table className="mt-2 w-full"><caption className="sr-only">{trackNames[key]}</caption>
+                      <thead><tr><th className="text-start">المادة</th><th>المعامل</th></tr></thead>
+                      <tbody>{tracks[key].map(s => <tr key={s.name}><td>{s.name}</td><td className="text-center">{s.coef}</td></tr>)}</tbody>
+                    </table>
+                  </details>)}
+                </section>}
                 {guide.sections.map((section) => (
                   <section key={section.heading} className="space-y-4">
                     <h2 className="text-2xl font-bold text-foreground">{section.heading}</h2>
