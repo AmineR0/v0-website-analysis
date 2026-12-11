@@ -2,6 +2,8 @@
 
 Estimate your Moroccan bac average or check what grade you need on the national exam. The calculator uses your regional exam and coursework grades, and is available in Arabic and French.
 
+[Open the live site](https://www.bacresultat.com/)
+
 ## Run locally
 
 ```sh
