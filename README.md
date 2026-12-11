@@ -1,6 +1,6 @@
 # Bac Resultat
 
-A bilingual grade calculator for students preparing for Morocco’s baccalaureate. Available in Arabic and French, it estimates the overall average from regional, national, and coursework grades. It can also estimate the national exam grade needed to reach a target.
+Estimate your Moroccan bac average or check what grade you need on the national exam. The calculator uses your regional exam and coursework grades, and is available in Arabic and French.
 
 ## Run locally
 
@@ -9,8 +9,6 @@ npm ci
 npm run dev
 ```
 
-The Arabic calculator is at `/`; the French version is at `/fr`.
+Open [localhost:3000](http://localhost:3000) for Arabic or [localhost:3000/fr](http://localhost:3000/fr) for French.
 
-**Stack:** Next.js, React, and TypeScript. This project is synced with v0 and deployed through Vercel.
-
-The calculator provides estimates, not official results, and does not cover independent candidates (bac libre).
+Built with Next.js and TypeScript. The calculations are estimates for enrolled students and don’t cover bac libre.
